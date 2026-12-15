@@ -1,0 +1,27 @@
+name: Timed Wait Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: 'Number of seconds to run/sleep'
+        required: true
+        default: '10'
+        type: string
+
+jobs:
+  wait-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate and sleep
+        env:
+          SLEEP_SECONDS: ${{ github.event.inputs.seconds }}
+        run: |
+          if ! [[ "$SLEEP_SECONDS" =~ ^[0-9]+$ ]]; then
+            echo "Error: 'seconds' input must be a positive integer."
+            exit 1
+          fi
+
+          echo "Sleeping for $SLEEP_SECONDS seconds..."
+          sleep "$SLEEP_SECONDS"
+          echo "Done!"
