@@ -8,7 +8,7 @@ name: Mark stale issues and pull requests
 on:
   schedule:
   - cron: '22 11 * * *'
-
+  workflow_dispatch:
 jobs:
   stale:
 
